@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>구독 플랜 선택 - CloudNote</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#434655",
+                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary-container": "#bc4800",
+                        "on-background": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#eeefff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary": "#505f76",
+                        "primary-container": "#2563eb",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface": "#f7f9fb",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dbe1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "outline": "#737686",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-tertiary-container": "#ffede6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#00174b",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed": "#360f00",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#54647a",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "tertiary": "#943700",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Sans KR"],
+                        "body-md": ["Noto Sans KR"],
+                        "label-sm": ["Noto Sans KR"],
+                        "body-lg": ["Noto Sans KR"],
+                        "headline-xl-mobile": ["Noto Sans KR"],
+                        "headline-xl": ["Noto Sans KR"],
+                        "headline-lg": ["Noto Sans KR"],
+                        "headline-lg-mobile": ["Noto Sans KR"],
+                        "label-md": ["Noto Sans KR"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-xl-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["28px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .card-shadow { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); }
+        .floating-shadow { box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+        .radio-custom:checked + div { border-color: theme('colors.primary'); background-color: theme('colors.primary-fixed'); }
+        .radio-custom:checked + div .radio-inner { background-color: theme('colors.primary'); border-color: theme('colors.primary'); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-dim shadow-sm dark:shadow-none docked full-width top-0 z-50">
+<div class="flex justify-between items-center px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">
+                CloudNote
+            </div>
+<ul class="hidden md:flex items-center gap-8">
+<li><a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary-container transition-colors scale-95 duration-200" href="#">Features</a></li>
+<li><a class="text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary-container transition-colors scale-95 duration-200" href="#">Pricing</a></li>
+<li><a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary-container transition-colors scale-95 duration-200" href="#">About</a></li>
+</ul>
+<button class="font-label-md text-label-md px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors">
+                Login
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col gap-12">
+<!-- Header -->
+<header class="text-center max-w-2xl mx-auto flex flex-col gap-4">
+<h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface">구독 플랜 선택</h1>
+<p class="font-body-lg text-body-lg text-secondary">팀과 개인의 생산성을 극대화하는 완벽한 도구입니다. 언제든 자유롭게 취소할 수 있습니다.</p>
+</header>
+<!-- Bento Grid Layout for Pricing -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-stretch">
+<!-- Free Plan -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only radio-custom" name="plan" type="radio" value="free"/>
+<div class="h-full bg-surface-container-lowest rounded-[24px] p-6 border border-outline-variant transition-all hover:border-primary peer-checked:border-primary peer-checked:border-2 peer-checked:bg-surface-bright flex flex-col card-shadow">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Free</h2>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center radio-inner transition-colors">
+<span class="material-symbols-outlined text-[12px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity" data-icon="check">check</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">개인 노트를 작성하고 기본적인 기능을 체험해보세요.</p>
+<div class="mb-6">
+<span class="font-headline-lg text-headline-lg text-on-surface">₩0</span>
+<span class="font-label-md text-label-md text-secondary">/월</span>
+</div>
+<ul class="flex flex-col gap-3 font-label-md text-label-md text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 최대 100개 메모</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 기본 텍스트 포맷팅</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 1개 기기 동기화</li>
+</ul>
+</div>
+</label>
+<!-- Pro Plan (Recommended) -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only radio-custom" name="plan" type="radio" value="pro"/>
+<!-- Highlight Badge -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full z-10 floating-shadow">
+                    Recommended
+                </div>
+<div class="h-full bg-surface-container-lowest rounded-[24px] p-6 border-2 border-primary transition-all peer-checked:bg-surface-bright flex flex-col floating-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed rounded-full blur-3xl opacity-50 -mr-10 -mt-10"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<h2 class="font-headline-md text-headline-md text-primary">Pro</h2>
+<div class="w-5 h-5 rounded-full border-2 border-primary bg-primary flex items-center justify-center radio-inner transition-colors">
+<span class="material-symbols-outlined text-[12px] text-on-primary opacity-100 transition-opacity" data-icon="check">check</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow relative z-10">무제한 노트와 강력한 검색으로 아이디어를 체계화하세요.</p>
+<div class="mb-6 relative z-10">
+<span class="font-headline-lg text-headline-lg text-on-surface">₩8,900</span>
+<span class="font-label-md text-label-md text-secondary">/월</span>
+</div>
+<ul class="flex flex-col gap-3 font-label-md text-label-md text-on-surface-variant relative z-10">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 무제한 메모 생성</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 고급 검색 및 태그 필터링</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 무제한 기기 동기화</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 우선 이메일 지원</li>
+</ul>
+</div>
+</label>
+<!-- Enterprise Plan -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only radio-custom" name="plan" type="radio" value="enterprise"/>
+<div class="h-full bg-surface-container-lowest rounded-[24px] p-6 border border-outline-variant transition-all hover:border-primary peer-checked:border-primary peer-checked:border-2 peer-checked:bg-surface-bright flex flex-col card-shadow">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Enterprise</h2>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center radio-inner transition-colors">
+<span class="material-symbols-outlined text-[12px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity" data-icon="check">check</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">팀 협업을 위한 완벽한 관리 도구와 보안 환경을 제공합니다.</p>
+<div class="mb-6">
+<span class="font-headline-lg text-headline-lg text-on-surface">₩24,000</span>
+<span class="font-label-md text-label-md text-secondary">/유저/월</span>
+</div>
+<ul class="flex flex-col gap-3 font-label-md text-label-md text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> Pro 플랜 모든 기능</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 실시간 공동 편집</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 관리자 콘솔 및 보안 로그</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]" data-icon="check">check</span> 24/7 전담 지원</li>
+</ul>
+</div>
+</label>
+</div>
+<!-- Checkout Section (Asymmetric Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8">
+<!-- Payment Methods (Left, wider) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">결제 수단</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<!-- Credit Card -->
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="payment" type="radio" value="card"/>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 peer-checked:border-primary peer-checked:bg-primary-fixed transition-colors h-24 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-primary" data-icon="credit_card">credit_card</span>
+<span class="font-label-md text-label-md text-on-surface">신용카드</span>
+</div>
+</label>
+<!-- KakaoPay (Simulated) -->
+<label class="cursor-pointer">
+<input class="peer sr-only" name="payment" type="radio" value="kakao"/>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 peer-checked:border-primary peer-checked:bg-primary-fixed transition-colors h-24 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-primary" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-md text-label-md text-on-surface">카카오페이</span>
+</div>
+</label>
+<!-- NaverPay (Simulated) -->
+<label class="cursor-pointer">
+<input class="peer sr-only" name="payment" type="radio" value="naver"/>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 peer-checked:border-primary peer-checked:bg-primary-fixed transition-colors h-24 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-primary" data-icon="payment">payment</span>
+<span class="font-label-md text-label-md text-on-surface">네이버페이</span>
+</div>
+</label>
+<!-- Toss (Simulated) -->
+<label class="cursor-pointer">
+<input class="peer sr-only" name="payment" type="radio" value="toss"/>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col items-center justify-center gap-2 peer-checked:border-primary peer-checked:bg-primary-fixed transition-colors h-24 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant peer-checked:text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md text-on-surface">토스페이</span>
+</div>
+</label>
+</div>
+<div class="mt-4 p-4 bg-surface-container-low rounded-lg text-secondary font-label-md text-label-md flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px]" data-icon="info">info</span>
+<p>결제 내역은 회원가입 시 등록된 이메일로 발송됩니다. 모든 결제는 안전하게 암호화되어 처리됩니다.</p>
+</div>
+</div>
+<!-- Order Summary (Right, narrower, sticky) -->
+<div class="lg:col-span-5 relative">
+<div class="sticky top-24 bg-surface-container-lowest rounded-[24px] p-6 border border-outline-variant card-shadow flex flex-col gap-6">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-4">주문 요약</h3>
+<div class="flex justify-between items-center text-on-surface font-body-md text-body-md">
+<span id="summary-plan-name">Pro 플랜 (월간)</span>
+<span id="summary-plan-price">₩8,900</span>
+</div>
+<div class="flex justify-between items-center text-secondary font-label-md text-label-md">
+<span>부가세 (VAT 포함)</span>
+<span>₩0</span>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center text-on-surface">
+<span class="font-body-lg text-body-lg font-bold">총 결제 금액</span>
+<span class="font-headline-lg text-headline-lg text-primary" id="summary-total-price">₩8,900</span>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-body-lg text-body-lg font-bold py-4 rounded-lg hover:bg-primary transition-colors active:scale-95 duration-200 mt-2">
+                        결제하기
+                    </button>
+<p class="text-center font-label-sm text-label-sm text-secondary flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span> 안전한 결제 환경
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline full-width mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center py-8 px-margin-desktop max-w-container-max mx-auto gap-4">
+<div class="font-label-md text-label-md font-bold text-on-surface">
+                CloudNote
+            </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant">
+                © 2024 CloudNote Inc. All rights reserved.
+            </div>
+<ul class="flex gap-6 font-label-sm text-label-sm">
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</footer>
+<script>
+        // Simple script to update order summary based on radio selection
+        document.addEventListener('DOMContentLoaded', () => {
+            const planRadios = document.querySelectorAll('input[name="plan"]');
+            const summaryName = document.getElementById('summary-plan-name');
+            const summaryPrice = document.getElementById('summary-plan-price');
+            const summaryTotal = document.getElementById('summary-total-price');
+
+            const plans = {
+                free: { name: 'Free 플랜', price: '₩0' },
+                pro: { name: 'Pro 플랜 (월간)', price: '₩8,900' },
+                enterprise: { name: 'Enterprise 플랜 (유저당/월)', price: '₩24,000' }
+            };
+
+            planRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const selected = plans[e.target.value];
+                    if(selected) {
+                        summaryName.textContent = selected.name;
+                        summaryPrice.textContent = selected.price;
+                        summaryTotal.textContent = selected.price;
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

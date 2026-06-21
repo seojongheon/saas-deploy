@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudNote - 새 노트</title>
+<!-- Google Fonts: Noto Sans KR -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#434655",
+                    "surface-tint": "#0053db",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-surface": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "outline-variant": "#c3c6d7",
+                    "tertiary-container": "#bc4800",
+                    "on-background": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-container": "#eeefff",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "secondary": "#505f76",
+                    "primary-container": "#2563eb",
+                    "tertiary-fixed": "#ffdbcd",
+                    "surface": "#f7f9fb",
+                    "secondary-container": "#d0e1fb",
+                    "surface-container-high": "#e6e8ea",
+                    "primary-fixed": "#dbe1ff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline": "#737686",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-tertiary-container": "#ffede6",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-fixed": "#00174b",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed": "#360f00",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#54647a",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary": "#943700",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Noto Sans KR"],
+                    "body-md": ["Noto Sans KR"],
+                    "label-sm": ["Noto Sans KR"],
+                    "body-lg": ["Noto Sans KR"],
+                    "headline-xl-mobile": ["Noto Sans KR"],
+                    "headline-xl": ["Noto Sans KR"],
+                    "headline-lg": ["Noto Sans KR"],
+                    "headline-lg-mobile": ["Noto Sans KR"],
+                    "label-md": ["Noto Sans KR"]
+            },
+            "fontSize": {
+                    "headline-md": ["22px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-xl-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-xl": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom scrollbar for minimal aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e0e3e5;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c3c6d7;
+        }
+        /* Hide scrollbar for standard lists but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface h-screen w-full flex overflow-hidden antialiased">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col p-4 gap-2 h-screen bg-surface-container-low border-r border-outline-variant w-72 flex-shrink-0 z-10">
+<!-- Header -->
+<div class="flex items-center gap-4 mb-6 px-2 mt-2">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img alt="CloudNote Logo" class="w-full h-full object-cover" data-alt="A minimalist and modern app icon for a cloud note-taking application, featuring a stylized cloud and a geometric document shape, primarily in bright white and primary blue against a soft light gray background. High-key lighting, clean vector art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtseNaL_1AVUv0Xi4nMDpvjHoyPGcvRVgP_o-DiNezZjQuYY54jLG3b-sCA64_OCQXb6mLJ6aM6f1dWpfNGbFiLFLQAW4w4DADjOIrJROucATIDLLi5KnEpHTnkiJTyQ4DzZJidKlGvAZ89xTitKzr8Z26pA6nQeo2nEOULvV84mga3caMPF9c_sZKtaNy_OIuHyGzGvpmyZ44gwTJM1Gap7-hc7KgCx6vF8JMTEmNCPny2HSJehAwzDOo0CwwkJY8LfaXHOhXbEVV"/>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">CloudNote</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Personal Workspace</p>
+</div>
+</div>
+<!-- CTA Button -->
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 mb-4 hover:opacity-90 transition-opacity shadow-sm" onclick="toggleModal('newNoteModal')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+            New Note
+        </button>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-1 w-full flex-1">
+<li>
+<a class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-secondary-container hover:bg-secondary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+                    Home
+                </a>
+</li>
+<!-- Active Tab: My Notes -->
+<li>
+<a class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+                    My Notes
+                </a>
+</li>
+<li>
+<a class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-secondary-container hover:bg-secondary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+</li>
+<li>
+<a class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-secondary-container hover:bg-secondary-container transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">card_membership</span>
+                    Subscription
+                </a>
+</li>
+</ul>
+<!-- User Profile -->
+<div class="mt-auto border-t border-outline-variant pt-4 px-2 flex items-center gap-3 cursor-pointer hover:bg-surface-container rounded-lg p-2 transition-colors">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-sm shrink-0">
+                U
+            </div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md font-bold text-on-surface truncate">사용자 이름</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">user@cloudnote.com</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex overflow-hidden bg-surface-container-low">
+<!-- Left Column (30%): Note List -->
+<aside class="w-full md:w-[30%] md:min-w-[320px] max-w-sm border-r border-outline-variant bg-surface-container-lowest flex flex-col h-full z-0 relative shadow-[4px_0_24px_rgba(15,23,42,0.02)]">
+<!-- Header & Actions -->
+<div class="p-5 border-b border-outline-variant shrink-0 bg-surface-container-lowest/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">내 노트</h2>
+<button aria-label="새 노트 작성" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1" onclick="toggleModal('newNoteModal')">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container border-none rounded-lg pl-10 pr-4 py-2 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary-container focus:bg-surface-container-lowest transition-all placeholder:text-outline" placeholder="노트 검색..." type="text"/>
+</div>
+</div>
+<!-- List Items -->
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col">
+<!-- Note Item 1 (Active) -->
+<li class="border-b border-outline-variant/50 bg-surface-container cursor-pointer p-4 transition-colors relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md font-bold text-on-surface truncate pr-4">2024년 4분기 프로젝트 기획안</h3>
+<span class="font-label-sm text-label-sm text-outline shrink-0">오전 10:24</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 text-sm">이번 분기 핵심 목표는 사용자 리텐션 강화 및 신규 온보딩 프로세스 개선입니다. 세부 일정은 다음과 같습니다.</p>
+<div class="mt-2 flex gap-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm text-[10px]">업무</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm text-[10px]">기획</span>
+</div>
+</li>
+<!-- Note Item 2 -->
+<li class="border-b border-outline-variant/50 bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer p-4 transition-colors">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md font-bold text-on-surface truncate pr-4">주간 회의록 - 개발팀</h3>
+<span class="font-label-sm text-label-sm text-outline shrink-0">어제</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 text-sm">프론트엔드 성능 최적화 이슈 논의. 이미지 레이지 로딩 도입 및 불필요한 렌더링 사이클 감소 방안 도출.</p>
+</li>
+<!-- Note Item 3 -->
+<li class="border-b border-outline-variant/50 bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer p-4 transition-colors">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md font-bold text-on-surface truncate pr-4">개인 아이디어 메모</h3>
+<span class="font-label-sm text-label-sm text-outline shrink-0">10월 12일</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 text-sm">새로운 사이드 프로젝트 구상. 미니멀리즘 기반의 습관 트래커 앱. 핵심 기능은 단순성 유지.</p>
+</li>
+<!-- Note Item 4 -->
+<li class="border-b border-outline-variant/50 bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer p-4 transition-colors">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-label-md text-label-md font-bold text-on-surface truncate pr-4">장보기 목록</h3>
+<span class="font-label-sm text-label-sm text-outline shrink-0">10월 10일</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1 text-sm">우유, 계란, 식빵, 방울토마토, 탄산수 1박스.</p>
+</li>
+</ul>
+</div>
+<!-- Mobile Bottom Nav Handle (Visible only on very small screens if implemented, omitted here for clean 2-column desk/tablet view) -->
+</aside>
+<!-- Right Column (70%): Note Editor Canvas -->
+<section class="hidden md:flex flex-1 flex-col bg-surface-container-lowest relative z-0">
+<!-- Editor Top Bar (Meta & Toolbar) -->
+<div class="h-16 border-b border-outline-variant/50 flex items-center justify-between px-6 shrink-0 bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-surface-container rounded-md font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/30 flex items-center gap-1 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[14px]">folder</span>
+                        업무/기획
+                    </span>
+<span class="font-label-sm text-label-sm text-outline">마지막 수정: 오늘 오전 10:28</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="공유">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="w-9 h-9 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="옵션">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+<button class="ml-2 px-4 py-1.5 bg-primary-container text-on-primary-container font-label-md text-label-md font-bold rounded-lg hover:opacity-90 transition-opacity">
+                        저장
+                    </button>
+</div>
+</div>
+<!-- Formatting Toolbar -->
+<div class="px-6 py-2 border-b border-outline-variant/30 flex items-center gap-1 shrink-0 bg-surface-bright overflow-x-auto no-scrollbar">
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_h1</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_h2</span></button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_strikethrough</span></button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">checklist</span></button>
+<div class="w-px h-4 bg-outline-variant mx-1"></div>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">image</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">attach_file</span></button>
+<button class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">code</span></button>
+</div>
+<!-- Editor Canvas -->
+<div class="flex-1 overflow-y-auto p-8 lg:p-12 pb-32">
+<div class="max-w-3xl mx-auto flex flex-col h-full">
+<!-- Title Input -->
+<input class="w-full font-headline-xl text-headline-xl font-bold text-on-surface border-none outline-none focus:ring-0 bg-transparent placeholder:text-outline-variant mb-4 p-0" placeholder="노트 제목을 입력하세요..." type="text" value="2024년 4분기 프로젝트 기획안"/>
+<!-- Tags -->
+<div class="flex gap-2 mb-8 items-center flex-wrap">
+<span class="material-symbols-outlined text-outline text-[18px]">sell</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm cursor-pointer hover:bg-surface-container-high transition-colors">업무</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm cursor-pointer hover:bg-surface-container-high transition-colors">기획</span>
+<input class="bg-transparent border-none text-sm text-on-surface font-body-md focus:ring-0 p-0 w-24 placeholder:text-outline-variant" placeholder="태그 추가..." type="text"/>
+</div>
+<!-- Body Content -->
+<textarea class="w-full flex-1 font-body-lg text-body-lg text-on-surface resize-none border-none outline-none focus:ring-0 bg-transparent placeholder:text-outline-variant p-0 leading-relaxed" placeholder="내용을 입력하세요...">이번 분기 핵심 목표는 사용자 리텐션 강화 및 신규 온보딩 프로세스 개선입니다. 세부 일정은 다음과 같습니다.
+
+1. 현황 분석 및 문제점 도출 (1주차)
+   - 이탈률이 가장 높은 구간 데이터 분석
+   - 사용자 피드백 종합
+
+2. 온보딩 플로우 재설계 (2-3주차)
+   - 불필요한 단계 축소
+   - 게이미피케이션 요소 도입 검토
+
+3. 프로토타입 제작 및 테스트 (4주차)
+   - 내부 팀 리뷰
+   - A/B 테스트 진행 계획 수립</textarea>
+</div>
+</div>
+</section>
+</main>
+<!-- New Note Modal (Overlay) -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 bg-on-surface/30 z-50 flex justify-center items-center backdrop-blur-sm hidden transition-opacity duration-200 opacity-0" id="newNoteModal" role="dialog">
+<!-- Modal Panel -->
+<div class="bg-surface-container-lowest w-[90%] max-w-lg rounded-2xl shadow-[0_24px_48px_rgba(15,23,42,0.12)] p-6 md:p-8 flex flex-col gap-6 transform scale-95 transition-transform duration-200 border border-outline-variant/20">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface" id="modal-title">새 노트 작성</h3>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-1 rounded-full hover:bg-surface-container" onclick="toggleModal('newNoteModal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Title Field -->
+<div>
+<label class="sr-only" for="note-title">제목</label>
+<input class="w-full border-none border-b-2 border-surface-container hover:border-outline focus:border-primary bg-transparent font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-on-surface px-0 py-2 focus:ring-0 transition-colors placeholder:text-outline-variant" id="note-title" placeholder="노트 제목" type="text"/>
+</div>
+<!-- Category/Folder Selection -->
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline-variant">folder_open</span>
+<select class="border-none bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface py-2 pl-3 pr-8 focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option>기본 폴더 (내 노트)</option>
+<option>업무/기획</option>
+<option>개인 아이디어</option>
+<option>회의록</option>
+</select>
+</div>
+<!-- Short Content Preview/Draft -->
+<div>
+<label class="sr-only" for="note-content">내용</label>
+<textarea class="w-full bg-surface-container-low rounded-xl border border-transparent focus:border-primary-container focus:ring-0 font-body-md text-body-md text-on-surface p-4 resize-none placeholder:text-outline-variant" id="note-content" placeholder="내용을 입력하세요..." rows="4"></textarea>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex justify-end gap-3 mt-4">
+<button class="px-5 py-2.5 rounded-lg font-label-md text-label-md font-bold text-on-surface-variant hover:bg-surface-container transition-colors" onclick="toggleModal('newNoteModal')">
+                    취소
+                </button>
+<button class="px-6 py-2.5 rounded-lg font-label-md text-label-md font-bold bg-primary-container text-on-primary-container hover:opacity-90 shadow-sm transition-all" onclick="toggleModal('newNoteModal')">
+                    저장 및 열기
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Simple JS to toggle modal visibility and handle transition classes
+        function toggleModal(modalID) {
+            const modal = document.getElementById(modalID);
+            const panel = modal.querySelector('div.bg-surface-container-lowest');
+            
+            if (modal.classList.contains('hidden')) {
+                // Show modal
+                modal.classList.remove('hidden');
+                // Trigger reflow to ensure transition runs
+                void modal.offsetWidth;
+                modal.classList.remove('opacity-0');
+                panel.classList.remove('scale-95');
+                panel.classList.add('scale-100');
+            } else {
+                // Hide modal
+                modal.classList.add('opacity-0');
+                panel.classList.remove('scale-100');
+                panel.classList.add('scale-95');
+                
+                // Wait for transition to finish before hiding element
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 200); // matches duration-200
+            }
+        }
+    </script>
+</body></html>
