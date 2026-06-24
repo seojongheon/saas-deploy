@@ -7,8 +7,8 @@ export class PaymentRepositoryImpl implements PaymentRepository {
   private secretKey: string;
 
   constructor() {
-    // TOSS_SECRET_KEY가 설정되어 있지 않으면 토스페이먼츠 공식 테스트용 시크릿 키를 사용합니다.
-    this.secretKey = process.env.TOSS_SECRET_KEY || 'test_sk_zXLkKEypNArWmo50nX3lmeaxYG5R';
+    // TOSS_PAYMENTS_SECRET_KEY 또는 TOSS_SECRET_KEY가 설정되어 있지 않으면 토스페이먼츠 공식 테스트용 시크릿 키를 사용합니다.
+    this.secretKey = process.env.TOSS_PAYMENTS_SECRET_KEY || process.env.TOSS_SECRET_KEY || 'test_sk_zXLkKEypNArWmo50nX3lmeaxYG5R';
   }
 
   async confirmPayment(paymentKey: string, orderId: string, amount: number): Promise<Payment> {
